@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>루테토 커뮤니티</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--surface:#13131a;--card:#1a1a24;--card2:#20202e;
+  --border:rgba(255,255,255,0.07);--borderh:rgba(255,255,255,0.15);
+  --accent:#ff4444;--text:#f0f0f5;--muted:#888899;--dim:#555566;
+  --fan:#a78bfa;--free:#34d399;--vid:#38bdf8;--fb:#fb923c;--ban:#f97316;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(10,10,15,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.logo-icon{width:30px;height:30px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:16px;height:16px;fill:#fff;}
+.logo-text{font-family:'Black Han Sans',sans-serif;font-size:17px;color:var(--text);letter-spacing:-.5px;}
+.logo-text span{color:var(--accent);}
+.hdr-r{display:flex;align-items:center;gap:8px;}
+.admin-chip{display:none;align-items:center;gap:4px;background:rgba(255,68,68,0.12);border:1px solid rgba(255,68,68,0.3);color:var(--accent);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.admin-chip.on{display:flex;}
+.btn-hdr{background:transparent;border:1px solid var(--borderh);color:var(--muted);padding:6px 14px;border-radius:8px;font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;}
+.btn-hdr:hover{border-color:var(--accent);color:var(--accent);}
+.btn-hdr.active{background:rgba(255,68,68,0.1);border-color:var(--accent);color:var(--accent);}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:40px 20px 32px;text-align:center;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(255,68,68,.12) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 80% 50%,rgba(167,139,250,.08) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,68,68,.12);border:1px solid rgba(255,68,68,.3);color:var(--accent);font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:12px;}
+.hero-badge::before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.hero h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(24px,5vw,44px);letter-spacing:-1px;line-height:1.15;margin-bottom:8px;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero p{color:var(--muted);font-size:13px;max-width:400px;margin:0 auto;}
+
+/* MAIN TABS */
+.wrap{padding:0 20px;margin:0 auto;max-width:900px;}
+.main-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:0;overflow-x:auto;scrollbar-width:none;}
+.main-tabs::-webkit-scrollbar{display:none;}
+.mtab{padding:12px 15px;font-size:13px;font-weight:500;font-family:'Noto Sans KR',sans-serif;color:var(--muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;}
+.mtab:hover{color:var(--text);}
+.mtab.a-notice{color:var(--accent);border-bottom-color:var(--accent);}
+.mtab.a-fanart{color:var(--fan);border-bottom-color:var(--fan);}
+.mtab.a-free{color:var(--free);border-bottom-color:var(--free);}
+.mtab.a-video{color:var(--vid);border-bottom-color:var(--vid);}
+.mtab.a-feedback{color:var(--fb);border-bottom-color:var(--fb);}
+.tdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+#mt-notice .tdot{background:var(--accent);}
+#mt-fanart .tdot{background:var(--fan);}
+#mt-free .tdot{background:var(--free);}
+#mt-video .tdot{background:var(--vid);}
+#mt-feedback .tdot{background:var(--fb);}
+.tcnt{font-size:10px;padding:1px 6px;border-radius:9px;font-weight:700;}
+#mt-notice .tcnt{background:rgba(255,68,68,.15);color:var(--accent);}
+#mt-fanart .tcnt{background:rgba(167,139,250,.15);color:var(--fan);}
+#mt-free .tcnt{background:rgba(52,211,153,.15);color:var(--free);}
+#mt-video .tcnt{background:rgba(56,189,248,.15);color:var(--vid);}
+#mt-feedback .tcnt{background:rgba(251,146,60,.15);color:var(--fb);}
+
+/* SUB TABS (최근/인기) */
+.sub-tabs{display:flex;gap:4px;margin:16px 0 14px;}
+.stab{padding:6px 14px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;color:var(--muted);cursor:pointer;border:1px solid var(--border);background:transparent;border-radius:20px;transition:all .2s;}
+.stab:hover{border-color:var(--borderh);color:var(--text);}
+.stab.on{color:#fff;border-color:transparent;}
+
+/* ACTIONS */
+.act-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;margin-top:16px;}
+.sec-lbl{font-size:12px;color:var(--dim);}
+.btn-w{display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;}
+.bw-notice{background:rgba(255,68,68,.1);color:var(--accent);border:1px solid rgba(255,68,68,.25);}
+.bw-fan{background:rgba(167,139,250,.1);color:var(--fan);border:1px solid rgba(167,139,250,.25);}
+.bw-free{background:rgba(52,211,153,.1);color:var(--free);border:1px solid rgba(52,211,153,.25);}
+.bw-video{background:rgba(56,189,248,.1);color:var(--vid);border:1px solid rgba(56,189,248,.25);}
+.bw-feedback{background:rgba(251,146,60,.1);color:var(--fb);border:1px solid rgba(251,146,60,.25);}
+
+/* NOTICE CARDS */
+.notice-pin{display:flex;align-items:center;gap:9px;background:rgba(255,68,68,.05);border:1px solid rgba(255,68,68,.13);border-radius:11px;padding:13px 16px;margin-bottom:8px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.notice-pin::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);}
+.notice-pin:hover{border-color:rgba(255,68,68,.28);background:rgba(255,68,68,.08);}
+.pin-ico{width:26px;height:26px;background:rgba(255,68,68,.12);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.npc{flex:1;min-width:0;}
+.npt{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.npm{font-size:12px;color:var(--muted);}
+.new-badge{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,68,68,.12);color:var(--accent);font-weight:700;flex-shrink:0;}
+
+/* FANART GRID */
+.fanart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:11px;}
+.fanart-card{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;cursor:pointer;transition:all .25s;}
+.fanart-card:hover{border-color:rgba(167,139,250,.35);transform:translateY(-3px);}
+.fi{aspect-ratio:1/1;background:var(--surface);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.fi img{width:100%;height:100%;object-fit:cover;display:block;}
+.fi-ph{font-size:36px;opacity:.15;}
+.fo{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.fanart-card:hover .fo{opacity:1;}
+.fo-ic{width:42px;height:42px;background:rgba(167,139,250,.25);border:1.5px solid rgba(167,139,250,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fan);font-size:16px;}
+.fm{padding:10px 12px;}
+.fa-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.av{width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fa-name{font-size:11px;color:var(--muted);}
+.fa-title{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;}
+.fa-counts{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);}
+
+/* FREE LIST */
+.post-list{display:flex;flex-direction:column;gap:8px;}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:6px;}
+.post-card:hover{border-color:rgba(52,211,153,.22);background:rgba(52,211,153,.02);}
+.pt{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;}
+.pt-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;}
+.pt-thumb{width:50px;height:50px;border-radius:7px;background:var(--surface);flex-shrink:0;overflow:hidden;}
+.pp{font-size:12px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pf{display:flex;align-items:center;justify-content:space-between;}
+.par{display:flex;align-items:center;gap:5px;}
+.pan{font-size:11px;color:var(--muted);}
+.ptm{font-size:11px;color:var(--dim);}
+.pst{display:flex;align-items:center;gap:10px;}
+.pstat{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--dim);}
+
+/* VIDEO */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px;}
+.vc{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;cursor:pointer;transition:all .25s;}
+.vc:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);}
+.vt{aspect-ratio:16/9;background:var(--surface);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.vt img{width:100%;height:100%;object-fit:cover;display:block;}
+.vt-ph{font-size:32px;opacity:.13;}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s;}
+.vc:hover .vplay{opacity:1;}
+.vpc{width:44px;height:44px;background:rgba(56,189,248,.25);border:2px solid rgba(56,189,248,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.vpc svg{width:18px;height:18px;fill:var(--vid);margin-left:2px;}
+.vdur{position:absolute;bottom:6px;right:7px;background:rgba(0,0,0,.78);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;}
+.vi{padding:11px 13px;}
+.vi-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vi-meta{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;}
+
+/* FEEDBACK */
+.fb-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px 16px;margin-bottom:9px;transition:border-color .2s;}
+.fb-card:hover{border-color:rgba(251,146,60,.2);}
+.fb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap;gap:6px;}
+.fb-ar{display:flex;align-items:center;gap:6px;}
+.fb-st{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;flex-shrink:0;}
+.st-p{background:rgba(251,146,60,.12);color:var(--fb);}
+.st-d{background:rgba(52,211,153,.12);color:var(--free);}
+.st-w{background:rgba(255,255,255,.07);color:var(--dim);}
+.fb-body{font-size:14px;color:var(--text);line-height:1.6;margin-bottom:8px;}
+.fb-footer{display:flex;align-items:center;justify-content:space-between;}
+.fb-time{font-size:11px;color:var(--dim);}
+.fb-votes{display:flex;align-items:center;gap:5px;}
+.btn-vote{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;}
+.btn-vote:hover,.btn-vote.on{background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3);color:var(--fb);}
+.adm-reply{margin-top:8px;padding:9px 12px;background:rgba(56,189,248,.06);border-left:2px solid var(--vid);border-radius:0 7px 7px 0;}
+.adm-reply-lbl{font-size:10px;font-weight:700;color:var(--vid);margin-bottom:3px;}
+.adm-reply-body{font-size:12px;color:var(--muted);line-height:1.5;}
+.btn-adm{font-size:11px;padding:3px 8px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .15s;}
+.btn-adm:hover{border-color:var(--borderh);color:var(--text);}
+
+/* BAN BADGE */
+.ban-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);color:var(--ban);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;}
+
+/* COMMENTS */
+.comments{margin-top:18px;border-top:1px solid var(--border);padding-top:16px;}
+.comments-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;}
+.comment-item{display:flex;gap:9px;margin-bottom:12px;}
+.comment-body{flex:1;background:var(--card2);border-radius:8px;padding:10px 12px;}
+.comment-author{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+.comment-time{font-size:10px;color:var(--dim);font-weight:400;}
+.comment-text{font-size:13px;color:var(--muted);line-height:1.5;}
+.comment-actions{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.comment-like{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--dim);cursor:pointer;transition:color .15s;background:none;border:none;font-family:'Noto Sans KR',sans-serif;}
+.comment-like:hover,.comment-like.on{color:var(--accent);}
+.comment-dislike{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--dim);cursor:pointer;transition:color .15s;background:none;border:none;font-family:'Noto Sans KR',sans-serif;}
+.comment-dislike:hover,.comment-dislike.on{color:var(--vid);}
+.comment-del{font-size:11px;color:var(--dim);cursor:pointer;background:none;border:none;font-family:'Noto Sans KR',sans-serif;margin-left:auto;}
+.comment-del:hover{color:var(--accent);}
+.comment-input-row{display:flex;gap:8px;align-items:flex-start;margin-top:8px;}
+.comment-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s;resize:none;}
+.comment-input:focus{border-color:var(--borderh);}
+.btn-comment-submit{padding:9px 14px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn-comment-submit:hover{background:rgba(255,255,255,.1);color:var(--text);}
+
+/* REACTION BAR */
+.reaction-bar{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.btn-react{display:flex;align-items:center;gap:5px;padding:7px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;}
+.btn-react.like:hover,.btn-react.like.on{background:rgba(255,68,68,.1);border-color:rgba(255,68,68,.3);color:var(--accent);}
+.btn-react.dislike:hover,.btn-react.dislike.on{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.3);color:var(--vid);}
+
+/* URL PREVIEW */
+.url-prev{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin-top:7px;display:none;align-items:center;gap:9px;}
+.url-prev.on{display:flex;}
+.url-prev-th{width:76px;height:43px;border-radius:4px;background:var(--card);flex-shrink:0;overflow:hidden;}
+.url-prev-th img{width:100%;height:100%;object-fit:cover;}
+.url-prev-title{font-size:12px;color:var(--text);}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:300;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);}
+.mo.on{display:flex;}
+.md{background:var(--surface);border:1px solid var(--borderh);border-radius:15px;width:100%;max-width:520px;padding:24px;animation:mdin .2s ease;max-height:90vh;overflow-y:auto;}
+.md-lg{max-width:640px;}
+@keyframes mdin{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.md-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.md-title{font-family:'Black Han Sans',sans-serif;font-size:17px;letter-spacing:-.5px;}
+.md-close{width:28px;height:28px;background:rgba(255,255,255,.05);border:none;border-radius:6px;cursor:pointer;color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.md-close:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.fl{font-size:10px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.fi2{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s;margin-bottom:12px;}
+.fi2:focus{border-color:var(--borderh);}
+textarea.fi2{resize:vertical;min-height:100px;line-height:1.6;}
+select.fi2{cursor:pointer;}
+select.fi2 option{background:var(--card);}
+.fdrop{border:1.5px dashed var(--borderh);border-radius:9px;padding:22px;text-align:center;cursor:pointer;transition:all .2s;color:var(--muted);font-size:12px;margin-bottom:12px;}
+.fdrop:hover{border-color:var(--fan);color:var(--fan);}
+.fdrop-ic{font-size:24px;margin-bottom:5px;}
+.auth-err{display:none;background:rgba(255,68,68,.08);border:1px solid rgba(255,68,68,.2);border-radius:7px;padding:8px 12px;font-size:12px;color:#ff8888;margin-bottom:11px;}
+.md-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
+.btn-cancel{padding:7px 15px;background:transparent;border:1px solid var(--borderh);border-radius:7px;color:var(--muted);font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;}
+.btn-cancel:hover{color:var(--text);}
+.btn-ok{padding:7px 18px;border:none;border-radius:7px;font-size:12px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;}
+.btn-ok:active{transform:scale(.97);}
+
+/* LOGIN MODAL */
+.login-md{background:var(--surface);border:1px solid var(--borderh);border-radius:15px;width:100%;max-width:380px;padding:28px;animation:mdin .2s ease;}
+.login-logo{text-align:center;margin-bottom:22px;}
+.llo-ic{width:48px;height:48px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+.llo-ic svg{width:24px;height:24px;fill:#fff;}
+.llo-name{font-family:'Black Han Sans',sans-serif;font-size:20px;letter-spacing:-.5px;}
+.llo-name span{color:var(--accent);}
+.llo-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.pw-wrap{position:relative;}
+.pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--dim);font-size:14px;padding:2px;}
+.pw-eye:hover{color:var(--muted);}
+.login-div{text-align:center;font-size:11px;color:var(--dim);margin:12px 0;position:relative;}
+.login-div::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);}
+.login-div span{background:var(--surface);padding:0 9px;position:relative;}
+.btn-login-ok{width:100%;padding:10px;background:var(--accent);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;margin-top:3px;}
+.btn-login-ok:hover{background:#e03c3c;}
+.login-hint{font-size:11px;color:var(--dim);text-align:center;margin-top:9px;}
+
+/* DETAIL */
+.det-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.back-btn{display:flex;align-items:center;gap:4px;background:none;border:none;color:var(--muted);font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;padding:0;margin-bottom:16px;transition:color .15s;}
+.back-btn:hover{color:var(--text);}
+.det-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;margin-bottom:10px;}
+.det-title{font-size:19px;font-weight:700;margin-bottom:8px;line-height:1.4;}
+.det-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.det-body{font-size:14px;line-height:1.8;color:var(--text);white-space:pre-wrap;}
+.det-img{width:100%;max-height:460px;object-fit:contain;border-radius:8px;background:var(--surface);margin-bottom:16px;}
+
+/* BAN MODAL */
+.ban-opts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+.ban-opt{padding:7px 14px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--muted);font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;}
+.ban-opt:hover,.ban-opt.sel{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.35);color:var(--ban);}
+
+/* EMPTY */
+.empty{text-align:center;padding:52px 20px;color:var(--dim);}
+.empty-ic{font-size:34px;margin-bottom:10px;opacity:.35;}
+.empty-tx{font-size:13px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--surface);border:1px solid var(--borderh);border-radius:9px;padding:10px 16px;font-size:12px;color:var(--text);z-index:999;transition:transform .3s ease;white-space:nowrap;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+.toast.ok{border-color:rgba(52,211,153,.4);color:var(--free);}
+.toast.err{border-color:rgba(255,68,68,.4);color:var(--accent);}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" onclick="return false">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <span class="logo-text">루테<span>토</span></span>
+  </a>
+  <div class="hdr-r">
+    <span class="admin-chip" id="adminChip">👑 관리자</span>
+    <button class="btn-hdr" id="loginBtn" onclick="openLogin()">로그인</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">커뮤니티</div>
+  <h1>우리가 함께 만드는<br><em>공간</em></h1>
+  <p>공지 · 팬아트 · 자유 · 동영상 · 피드백</p>
+</div>
+
+<div class="wrap">
+  <!-- MAIN TABS -->
+  <div class="main-tabs">
+    <button class="mtab a-notice" id="mt-notice"   onclick="switchTab('notice')">  <span class="tdot"></span>공지사항   <span class="tcnt" id="c-notice">0</span></button>
+    <button class="mtab"          id="mt-fanart"   onclick="switchTab('fanart')">  <span class="tdot"></span>팬아트     <span class="tcnt" id="c-fanart">0</span></button>
+    <button class="mtab"          id="mt-free"     onclick="switchTab('free')">    <span class="tdot"></span>자유게시판 <span class="tcnt" id="c-free">0</span></button>
+    <button class="mtab"          id="mt-video"    onclick="switchTab('video')">   <span class="tdot"></span>공식 동영상<span class="tcnt" id="c-video">0</span></button>
+    <button class="mtab"          id="mt-feedback" onclick="switchTab('feedback')"><span class="tdot"></span>피드백     <span class="tcnt" id="c-feedback">0</span></button>
+  </div>
+
+  <!-- NOTICE -->
+  <div id="pn-notice">
+    <div class="act-row"><span class="sec-lbl" id="lbl-notice">공지사항</span>
+      <button class="btn-w bw-notice" onclick="openWrite('notice')">+ 공지 작성</button></div>
+    <div id="list-notice"></div>
+  </div>
+
+  <!-- FANART -->
+  <div id="pn-fanart" style="display:none">
+    <div class="sub-tabs">
+      <button class="stab on" id="st-fanart-recent" onclick="setSubTab('fanart','recent')" style="background:#a78bfa">최근</button>
+      <button class="stab"    id="st-fanart-hot"    onclick="setSubTab('fanart','hot')">인기</button>
+    </div>
+    <div class="act-row"><span class="sec-lbl">팬아트</span>
+      <button class="btn-w bw-fan" onclick="openWrite('fanart')">+ 업로드</button></div>
+    <div id="list-fanart"></div>
+  </div>
+
+  <!-- FREE -->
+  <div id="pn-free" style="display:none">
+    <div class="sub-tabs">
+      <button class="stab on" id="st-free-recent" onclick="setSubTab('free','recent')" style="background:#34d399">최근</button>
+      <button class="stab"    id="st-free-hot"    onclick="setSubTab('free','hot')">인기</button>
+    </div>
+    <div class="act-row"><span class="sec-lbl">자유게시판</span>
+      <button class="btn-w bw-free" onclick="openWrite('free')">+ 글쓰기</button></div>
+    <div id="list-free"></div>
+  </div>
+
+  <!-- VIDEO -->
+  <div id="pn-video" style="display:none">
+    <div class="act-row"><span class="sec-lbl" id="lbl-video">공식 동영상</span>
+      <button class="btn-w bw-video" onclick="openWrite('video')">+ 동영상 추가</button></div>
+    <div id="list-video"></div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div id="pn-feedback" style="display:none">
+    <div class="act-row"><span class="sec-lbl">피드백 &amp; 건의</span>
+      <button class="btn-w bw-feedback" onclick="openWrite('feedback')">+ 건의하기</button></div>
+    <div id="list-feedback"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="mo" id="moLogin">
+  <div class="login-md">
+    <div class="login-logo">
+      <div class="llo-ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="llo-name">루테토<span>TV</span></div>
+      <div class="llo-sub">커뮤니티 로그인</div>
+    </div>
+    <label class="fl">이메일</label>
+    <input class="fi2" type="email" id="li-email" placeholder="이메일 입력" onkeydown="if(event.key==='Enter')document.getElementById('li-pw').focus()">
+    <label class="fl">비밀번호</label>
+    <div class="pw-wrap" style="margin-bottom:12px">
+      <input class="fi2" type="password" id="li-pw" placeholder="비밀번호 입력" style="margin-bottom:0;padding-right:36px" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="pw-eye" onclick="togglePw('li-pw',this)">👁</button>
+    </div>
+    <div class="auth-err" id="li-err"></div>
+    <button class="btn-login-ok" onclick="doLogin()">로그인</button>
+    <div class="login-div"><span>또는 닉네임으로 게스트 입장</span></div>
+    <input class="fi2" type="text" id="li-nick" placeholder="닉네임 입력" onkeydown="if(event.key==='Enter')doGuest()">
+    <div class="md-foot" style="margin-top:8px">
+      <button class="btn-cancel" onclick="closeMo('moLogin')">취소</button>
+      <button class="btn-ok" style="background:rgba(255,255,255,.08);color:var(--text)" onclick="doGuest()">게스트 입장</button>
+    </div>
+    <div class="login-hint">로그인 하세요</div>
+  </div>
+</div>
+
+<!-- WRITE MODAL -->
+<div class="mo" id="moWrite">
+  <div class="md">
+    <div class="md-hdr">
+      <span class="md-title" id="wr-title">글쓰기</span>
+      <button class="md-close" onclick="closeMo('moWrite')">✕</button>
+    </div>
+    <div class="auth-err" id="wr-err"></div>
+    <div id="wr-fields">
+      <div id="wf-title-g"><label class="fl">제목</label><input class="fi2" type="text" id="wr-inp-title" placeholder="제목 입력"></div>
+      <div id="wf-img-g" style="display:none">
+        <label class="fl">이미지</label>
+        <div class="fdrop" onclick="document.getElementById('wr-file').click()"><div class="fdrop-ic">🎨</div><div>클릭해서 이미지 업로드</div></div>
+        <input type="file" id="wr-file" accept="image/*" style="display:none" onchange="prevFile(this)">
+        <div id="wr-prev" style="display:none;margin-bottom:10px"><img id="wr-prev-img" style="max-width:100%;max-height:160px;border-radius:7px;object-fit:cover"></div>
+      </div>
+      <div id="wf-url-g" style="display:none">
+        <label class="fl">유튜브 URL</label>
+        <input class="fi2" type="text" id="wr-url" placeholder="https://youtube.com/watch?v=..." oninput="parseYT(this.value)">
+        <div class="url-prev" id="yt-prev"><div class="url-prev-th"><img id="yt-th" src=""></div><div class="url-prev-title" id="yt-lbl"></div></div>
+      </div>
+      <div id="wf-dur-g" style="display:none"><label class="fl">영상 길이</label><input class="fi2" type="text" id="wr-dur" placeholder="예: 12:34"></div>
+      <div id="wf-cat-g" style="display:none">
+        <label class="fl">카테고리</label>
+        <select class="fi2" id="wr-cat"><option value="건의">💡 기능 건의</option><option value="신고">🐛 신고 신고</option><option value="칭찬">🎉 칭찬/응원</option><option value="기타">💬 기타</option></select>
+      </div>
+      <div id="wf-body-g"><label class="fl">내용</label><textarea class="fi2" id="wr-body" placeholder="내용 입력"></textarea></div>
+    </div>
+    <div class="md-foot">
+      <button class="btn-cancel" onclick="closeMo('moWrite')">취소</button>
+      <button class="btn-ok" id="wr-ok" onclick="submitPost()">등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="mo" id="moDetail">
+  <div class="md md-lg">
+    <button class="back-btn" onclick="closeMo('moDetail')">← 목록으로</button>
+    <div class="det-card" id="det-content"></div>
+  </div>
+</div>
+
+<!-- BAN MODAL -->
+<div class="mo" id="moBan">
+  <div class="md" style="max-width:400px">
+    <div class="md-hdr"><span class="md-title">🚫 시간 밴</span><button class="md-close" onclick="closeMo('moBan')">✕</button></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px"><b id="ban-target-lbl" style="color:var(--text)"></b> 유저를 밴합니다</p>
+    <div class="ban-opts">
+      <button class="ban-opt" onclick="selBanDur(this,1)">1시간</button>
+      <button class="ban-opt" onclick="selBanDur(this,6)">6시간</button>
+      <button class="ban-opt" onclick="selBanDur(this,24)">24시간</button>
+      <button class="ban-opt" onclick="selBanDur(this,72)">3일</button>
+      <button class="ban-opt" onclick="selBanDur(this,168)">7일</button>
+      <button class="ban-opt" onclick="selBanDur(this,720)">30일</button>
+      <button class="ban-opt" onclick="selBanDur(this,99999)">영구</button>
+    </div>
+    <label class="fl">밴 사유 (선택)</label>
+    <input class="fi2" type="text" id="ban-reason" placeholder="예: 욕설, 도배 등">
+    <div class="md-foot">
+      <button class="btn-cancel" onclick="closeMo('moBan')">취소</button>
+      <button class="btn-ok" style="background:#f97316;color:#fff" onclick="confirmBan()">밴 적용</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_EMAIL='루테토', ADMIN_PW='1234';
+const ALL_TABS=['notice','fanart','free','video','feedback'];
+let cu=null,isAdmin=false,curTab='notice';
+let subTab={fanart:'recent',free:'recent'};
+let wrType='notice',imgB64=null,ytId=null;
+let banTarget=null,banHours=0;
+
+// ── DATA ──
+let D={
+  notice:   lsGet('notice'),
+  fanart:   lsGet('fanart'),
+  free:     lsGet('free'),
+  video:    lsGet('video'),
+  feedback: lsGet('feedback'),
+  comments: lsGet('comments'), // {postKey:[{id,author,text,time,likes,likedBy,dislikes,dislikedBy}]}
+  bans:     lsGet('bans'),     // {user:{until,reason}}
+};
+function lsGet(k){try{return JSON.parse(localStorage.getItem('comm_'+k)||'{}');}catch{return{};}}
+function lsList(k){try{return JSON.parse(localStorage.getItem('comm_'+k)||'[]');}catch{return[];}}
+// posts stored as arrays
+['notice','fanart','free','video','feedback'].forEach(k=>{
+  if(!Array.isArray(D[k])) D[k]=lsList(k);
+  if(!Array.isArray(D[k])) D[k]=[];
+});
+if(!D.comments||Array.isArray(D.comments)) D.comments={};
+if(!D.bans||Array.isArray(D.bans)) D.bans={};
+
+function saveArr(k){localStorage.setItem('comm_'+k,JSON.stringify(D[k]));}
+function saveObj(k){localStorage.setItem('comm_'+k,JSON.stringify(D[k]));}
+
+// ── UTILS ──
+const AC=['#a78bfa','#34d399','#ff8c42','#38bdf8','#f472b6','#facc15'];
+function avc(n){let h=0;for(let c of n)h=(h*31+c.charCodeAt(0))%AC.length;return AC[h];}
+function ini(n){return n.slice(0,2).toUpperCase();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function now(){return new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+function avDiv(name,sz=20,fs=9){const c=avc(name);return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${c};color:#0a0a0f;font-size:${fs}px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ini(name)}</div>`;}
+
+// ── BAN CHECK ──
+function isBanned(user){
+  if(!user)return false;
+  const b=D.bans[user];
+  if(!b)return false;
+  if(b.until===99999999999)return true;
+  if(Date.now()<b.until)return true;
+  delete D.bans[user];saveObj('bans');return false;
+}
+function banInfo(user){
+  const b=D.bans[user];if(!b)return null;
+  if(b.until===99999999999)return '영구 밴';
+  const rem=Math.ceil((b.until-Date.now())/3600000);
+  return `밴 ${rem}시간 남음`;
+}
+
+// ── LOGIN ──
+function openLogin(){
+  if(cu){doLogout();return;}
+  ['li-email','li-pw','li-nick'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('li-err').style.display='none';
+  openMo('moLogin');
+  setTimeout(()=>document.getElementById('li-email').focus(),100);
+}
+function doLogin(){
+  const email=document.getElementById('li-email').value.trim();
+  const pw=document.getElementById('li-pw').value;
+  const err=document.getElementById('li-err');
+  if(!email){showErr(err,'이메일을 입력하세요');return;}
+  if(!pw){showErr(err,'비밀번호를 입력하세요');return;}
+  if(email===ADMIN_EMAIL){
+    if(pw!==ADMIN_PW){showErr(err,'비밀번호가 올바르지 않습니다');return;}
+    setUser(email,true);
+  } else {
+    const users=JSON.parse(localStorage.getItem('comm_users')||'{}');
+    if(users[email]===undefined){users[email]=pw;localStorage.setItem('comm_users',JSON.stringify(users));setUser(email,false);toast('🎉 회원가입 완료!','ok');closeMo('moLogin');return;}
+    if(users[email]!==pw){showErr(err,'비밀번호가 올바르지 않습니다');return;}
+    setUser(email,false);
+  }
+  closeMo('moLogin');
+}
+function doGuest(){
+  const n=document.getElementById('li-nick').value.trim();
+  if(!n){toast('닉네임을 입력해주세요','err');return;}
+  setUser(n,false);closeMo('moLogin');
+}
+function setUser(name,admin){
+  cu=name;isAdmin=admin;
+  const btn=document.getElementById('loginBtn');
+  btn.textContent=name.length>13?name.slice(0,11)+'…':name;
+  btn.classList.add('active');
+  document.getElementById('adminChip').className='admin-chip'+(admin?' on':'');
+  if(admin)toast('👑 관리자로 로그인됨','ok');
+  else toast('환영합니다! '+name,'ok');
+  renderAll();
+}
+function doLogout(){
+  cu=null;isAdmin=false;
+  document.getElementById('loginBtn').textContent='로그인';
+  document.getElementById('loginBtn').classList.remove('active');
+  document.getElementById('adminChip').className='admin-chip';
+  toast('로그아웃되었습니다','');
+  renderAll();
+}
+function showErr(el,msg){el.textContent='🔒 '+msg;el.style.display='block';}
+function togglePw(id,btn){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
+
+// ── TABS ──
+function switchTab(t){
+  curTab=t;
+  ALL_TABS.forEach(x=>{
+    document.getElementById('pn-'+x).style.display=x===t?'':'none';
+    document.getElementById('mt-'+x).className='mtab'+(x===t?' a-'+x:'');
+  });
+}
+function setSubTab(tab,st){
+  subTab[tab]=st;
+  ['recent','hot'].forEach(s=>{
+    const el=document.getElementById('st-'+tab+'-'+s);
+    if(s===st){el.classList.add('on');el.style.background=tab==='fanart'?'#a78bfa':'#34d399';}
+    else{el.classList.remove('on');el.style.background='';}
+  });
+  if(tab==='fanart')renderFanart();
+  else renderFree();
+}
+
+// ── WRITE ──
+function openWrite(type){
+  wrType=type;imgB64=null;ytId=null;
+  ['wr-inp-title','wr-body','wr-url','wr-dur'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('wr-file').value='';
+  document.getElementById('wr-prev').style.display='none';
+  document.getElementById('yt-prev').classList.remove('on');
+  document.getElementById('wr-err').style.display='none';
+
+  const cfg={
+    notice:  {title:'📢 공지 작성',   color:'#ff4444',img:false,url:false,dur:false,cat:false,noBody:false},
+    fanart:  {title:'🎨 팬아트 업로드',color:'#a78bfa',img:true, url:false,dur:false,cat:false,noBody:false},
+    free:    {title:'✏️ 글쓰기',      color:'#34d399',img:true, url:false,dur:false,cat:false,noBody:false},
+    video:   {title:'▶️ 동영상 추가', color:'#38bdf8',img:false,url:true, dur:true, cat:false,noBody:true},
+    feedback:{title:'💬 건의하기',    color:'#fb923c',img:false,url:false,dur:false,cat:true, noBody:false,noTitle:true},
+  };
+  const c=cfg[type];
+  document.getElementById('wr-title').textContent=c.title;
+  document.getElementById('wr-ok').style.cssText=`background:${c.color};color:#fff`;
+  document.getElementById('wf-img-g').style.display=c.img?'':'none';
+  document.getElementById('wf-url-g').style.display=c.url?'':'none';
+  document.getElementById('wf-dur-g').style.display=c.dur?'':'none';
+  document.getElementById('wf-cat-g').style.display=c.cat?'':'none';
+  document.getElementById('wf-title-g').style.display=c.noTitle?'none':'';
+  document.getElementById('wf-body-g').style.display=c.noBody?'none':'';
+
+  const errEl=document.getElementById('wr-err');
+  if((type==='notice'||type==='video')&&!isAdmin){
+    if(!cu)showErr(errEl,'로그인이 필요합니다.');
+    else showErr(errEl,'관리자만 작성할 수 있습니다.');
+  } else if(!cu){
+    showErr(errEl,'로그인 후 이용 가능합니다.');
+  }
+  openMo('moWrite');
+}
+function prevFile(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{imgB64=e.target.result;document.getElementById('wr-prev-img').src=imgB64;document.getElementById('wr-prev').style.display='';};
+  r.readAsDataURL(f);
+}
+function parseYT(url){
+  const m=url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  if(m){
+    ytId=m[1];
+    document.getElementById('yt-th').src=`https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
+    document.getElementById('yt-lbl').textContent='YouTube: '+ytId;
+    document.getElementById('yt-prev').classList.add('on');
+  } else {ytId=null;document.getElementById('yt-prev').classList.remove('on');}
+}
+function submitPost(){
+  const type=wrType;
+  if((type==='notice'||type==='video')&&!isAdmin){toast('권한이 없습니다','err');return;}
+  if(!cu){toast('로그인이 필요합니다','err');return;}
+  if(isBanned(cu)){toast('밴된 유저는 글을 쓸 수 없습니다','err');return;}
+
+  const title=(document.getElementById('wr-inp-title').value||'').trim();
+  const body=(document.getElementById('wr-body').value||'').trim();
+  const dur=(document.getElementById('wr-dur').value||'').trim();
+  const cat=document.getElementById('wr-cat')?document.getElementById('wr-cat').value:'';
+
+  if(type!=='feedback'&&type!=='video'&&!title){toast('제목을 입력해주세요','err');return;}
+  if(type==='video'&&!ytId){toast('유효한 유튜브 URL을 입력해주세요','err');return;}
+  if(type==='feedback'&&!body){toast('내용을 입력해주세요','err');return;}
+
+  const post={
+    id:Date.now(),title,body,ytId,dur,cat,
+    author:cu,time:now(),
+    likes:0,likedBy:[],dislikes:0,dislikedBy:[],
+    img:imgB64||null,
+    status:'pending',adminReply:'',votes:0,votedBy:[],
+  };
+  D[type].unshift(post);saveArr(type);
+  closeMo('moWrite');renderAll();toast('등록되었습니다! 🎉','ok');
+}
+
+// ── REACTIONS ──
+function reactPost(type,id,mode){
+  if(!cu){toast('로그인 후 이용 가능해요','err');return;}
+  if(isBanned(cu)){toast('밴된 유저는 이용할 수 없습니다','err');return;}
+  const p=D[type].find(x=>x.id===id);if(!p)return;
+  if(!p.likedBy)p.likedBy=[];if(!p.dislikedBy)p.dislikedBy=[];
+  if(mode==='like'){
+    if(p.likedBy.includes(cu)){p.likedBy=p.likedBy.filter(u=>u!==cu);p.likes=Math.max(0,p.likes-1);}
+    else{p.likedBy.push(cu);p.likes++;if(p.dislikedBy.includes(cu)){p.dislikedBy=p.dislikedBy.filter(u=>u!==cu);p.dislikes=Math.max(0,p.dislikes-1);}}
+  } else {
+    if(p.dislikedBy.includes(cu)){p.dislikedBy=p.dislikedBy.filter(u=>u!==cu);p.dislikes=Math.max(0,p.dislikes-1);}
+    else{p.dislikedBy.push(cu);p.dislikes++;if(p.likedBy.includes(cu)){p.likedBy=p.likedBy.filter(u=>u!==cu);p.likes=Math.max(0,p.likes-1);}}
+  }
+  saveArr(type);renderAll();
+}
+function voteFeedback(id){
+  if(!cu){toast('로그인 후 이용 가능해요','err');return;}
+  const p=D.feedback.find(x=>x.id===id);if(!p)return;
+  if(!p.votedBy)p.votedBy=[];
+  if(p.votedBy.includes(cu)){p.votedBy=p.votedBy.filter(u=>u!==cu);p.votes=Math.max(0,p.votes-1);}
+  else{p.votedBy.push(cu);p.votes++;}
+  saveArr('feedback');renderFeedback();
+}
+
+// ── ADMIN: DELETE ──
+function deletePost(type,id,e){
+  if(e)e.stopPropagation();
+  if(!isAdmin){toast('권한 없음','err');return;}
+  if(!confirm('이 게시물을 삭제할까요?'))return;
+  D[type]=D[type].filter(p=>p.id!==id);
+  delete D.comments[type+'_'+id];
+  saveArr(type);saveObj('comments');
+  renderAll();closeMo('moDetail');toast('삭제되었습니다','ok');
+}
+
+// ── ADMIN: BAN ──
+function openBanModal(user,e){
+  if(e)e.stopPropagation();
+  if(!isAdmin){toast('권한 없음','err');return;}
+  banTarget=user;banHours=0;
+  document.getElementById('ban-target-lbl').textContent=user;
+  document.getElementById('ban-reason').value='';
+  document.querySelectorAll('.ban-opt').forEach(b=>b.classList.remove('sel'));
+  openMo('moBan');
+}
+function selBanDur(btn,h){
+  banHours=h;
+  document.querySelectorAll('.ban-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function confirmBan(){
+  if(!banTarget){closeMo('moBan');return;}
+  if(!banHours){toast('밴 시간을 선택해주세요','err');return;}
+  const reason=document.getElementById('ban-reason').value.trim();
+  D.bans[banTarget]={
+    until:banHours===99999?99999999999:Date.now()+banHours*3600000,
+    reason
+  };
+  saveObj('bans');closeMo('moBan');
+  toast(`${banTarget} 밴 완료`,'ok');renderAll();
+}
+function unbanUser(user,e){
+  if(e)e.stopPropagation();
+  if(!isAdmin)return;
+  delete D.bans[user];saveObj('bans');toast(`${user} 밴 해제`,'ok');renderAll();
+}
+
+// ── ADMIN: FEEDBACK STATUS ──
+function setFbStatus(id,st){
+  if(!isAdmin)return;
+  const p=D.feedback.find(x=>x.id===id);if(!p)return;
+  p.status=st;saveArr('feedback');renderFeedback();toast('상태 변경됨','ok');
+}
+function setFbReply(id){
+  if(!isAdmin)return;
+  const p=D.feedback.find(x=>x.id===id);if(!p)return;
+  const r=prompt('답변:',p.adminReply||'');
+  if(r===null)return;
+  p.adminReply=r.trim();saveArr('feedback');renderFeedback();toast('답변 등록됨','ok');
+}
+
+// ── COMMENTS ──
+function getComments(key){return D.comments[key]||[];}
+function saveComments(key,arr){D.comments[key]=arr;saveObj('comments');}
+
+function addComment(key,e){
+  if(e)e.stopPropagation();
+  if(!cu){toast('로그인 후 댓글을 달 수 있어요','err');return;}
+  if(isBanned(cu)){toast('밴된 유저는 댓글을 달 수 없습니다','err');return;}
+  const ta=document.getElementById('ta-'+key);
+  const text=ta.value.trim();if(!text){toast('댓글을 입력해주세요','err');return;}
+  const arr=getComments(key);
+  arr.push({id:Date.now(),author:cu,text,time:now(),likes:0,likedBy:[],dislikes:0,dislikedBy:[]});
+  saveComments(key,arr);ta.value='';
+  renderComments(key);toast('댓글 등록!','ok');
+}
+function deleteComment(key,cid,e){
+  if(e)e.stopPropagation();
+  const arr=getComments(key);
+  const c=arr.find(x=>x.id===cid);if(!c)return;
+  if(!isAdmin&&cu!==c.author){toast('본인 댓글만 삭제 가능합니다','err');return;}
+  saveComments(key,arr.filter(x=>x.id!==cid));
+  renderComments(key);
+}
+function reactComment(key,cid,mode,e){
+  if(e)e.stopPropagation();
+  if(!cu){toast('로그인 후 이용 가능해요','err');return;}
+  const arr=getComments(key);
+  const c=arr.find(x=>x.id===cid);if(!c)return;
+  if(!c.likedBy)c.likedBy=[];if(!c.dislikedBy)c.dislikedBy=[];
+  if(mode==='like'){
+    if(c.likedBy.includes(cu)){c.likedBy=c.likedBy.filter(u=>u!==cu);c.likes=Math.max(0,c.likes-1);}
+    else{c.likedBy.push(cu);c.likes++;if(c.dislikedBy.includes(cu)){c.dislikedBy=c.dislikedBy.filter(u=>u!==cu);c.dislikes=Math.max(0,c.dislikes-1);}}
+  } else {
+    if(c.dislikedBy.includes(cu)){c.dislikedBy=c.dislikedBy.filter(u=>u!==cu);c.dislikes=Math.max(0,c.dislikes-1);}
+    else{c.dislikedBy.push(cu);c.dislikes++;if(c.likedBy.includes(cu)){c.likedBy=c.likedBy.filter(u=>u!==cu);c.likes=Math.max(0,c.likes-1);}}
+  }
+  saveComments(key,arr);renderComments(key);
+}
+
+function renderComments(key){
+  const el=document.getElementById('cmt-'+key);if(!el)return;
+  const arr=getComments(key);
+  el.innerHTML=arr.map(c=>{
+    const liked=cu&&c.likedBy&&c.likedBy.includes(cu);
+    const disliked=cu&&c.dislikedBy&&c.dislikedBy.includes(cu);
+    const canDel=isAdmin||(cu&&cu===c.author);
+    const banned=isBanned(c.author);
+    return `<div class="comment-item">
+      ${avDiv(c.author,28,10)}
+      <div class="comment-body">
+        <div class="comment-author">
+          ${esc(c.author)}
+          ${banned?`<span class="ban-badge">밴됨</span>`:''}
+          ${isAdmin&&!banned?`<button class="btn-adm" onclick="openBanModal('${esc(c.author)}',event)">🚫 밴</button>`:''}
+          ${isAdmin&&banned?`<button class="btn-adm" onclick="unbanUser('${esc(c.author)}',event)">밴 해제</button>`:''}
+          <span class="comment-time">${c.time}</span>
+        </div>
+        <div class="comment-text">${esc(c.text)}</div>
+        <div class="comment-actions">
+          <button class="comment-like ${liked?'on':''}" onclick="reactComment('${key}',${c.id},'like',event)">👍 ${c.likes||0}</button>
+          <button class="comment-dislike ${disliked?'on':''}" onclick="reactComment('${key}',${c.id},'dislike',event)">👎 ${c.dislikes||0}</button>
+          ${canDel?`<button class="comment-del" onclick="deleteComment('${key}',${c.id},event)">삭제</button>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function commentSection(key){
+  return `<div class="comments">
+    <div class="comments-title">댓글 <span id="cmt-cnt-${key}">${getComments(key).length}</span>개</div>
+    <div id="cmt-${key}"></div>
+    <div class="comment-input-row" style="margin-top:10px">
+      <textarea class="comment-input" id="ta-${key}" rows="2" placeholder="${cu?'댓글을 입력하세요...':'로그인 후 댓글을 달 수 있어요'}"></textarea>
+      <button class="btn-comment-submit" onclick="addComment('${key}',event)">등록</button>
+    </div>
+  </div>`;
+}
+
+// ── OPEN DETAIL ──
+function openDetail(type,id){
+  const p=D[type].find(x=>x.id===id);if(!p)return;
+  const colMap={
+    notice:{bg:'rgba(255,68,68,.1)',color:'#ff4444',label:'공지'},
+    fanart:{bg:'rgba(167,139,250,.1)',color:'#a78bfa',label:'팬아트'},
+    free:{bg:'rgba(52,211,153,.1)',color:'#34d399',label:'자유'},
+    video:{bg:'rgba(56,189,248,.1)',color:'#38bdf8',label:'동영상'},
+    feedback:{bg:'rgba(251,146,60,.1)',color:'#fb923c',label:'피드백'},
+  };
+  const c=colMap[type];
+  const liked=cu&&p.likedBy&&p.likedBy.includes(cu);
+  const disliked=cu&&p.dislikedBy&&p.dislikedBy.includes(cu);
+  const key=type+'_'+id;
+  const banned=isBanned(p.author);
+
+  let media='';
+  if(type==='video'&&p.ytId){
+    media=`<div style="position:relative;padding-top:56.25%;border-radius:9px;overflow:hidden;margin-bottom:14px"><iframe src="https://www.youtube.com/embed/${p.ytId}" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe></div>`;
+  } else if(p.img){
+    media=`<img class="det-img" src="${p.img}" alt="">`;
+  }
+
+  let reactionHtml='';
+  if(type!=='feedback'){
+    reactionHtml=`<div class="reaction-bar">
+      <button class="btn-react like ${liked?'on':''}" onclick="reactPost('${type}',${id},'like');openDetail('${type}',${id})">👍 좋아요 ${p.likes||0}</button>
+      <button class="btn-react dislike ${disliked?'on':''}" onclick="reactPost('${type}',${id},'dislike');openDetail('${type}',${id})">👎 싫어요 ${p.dislikes||0}</button>
+      ${isAdmin?`<button class="btn-adm" style="margin-left:auto" onclick="deletePost('${type}',${id},event)">🗑 삭제</button>`:''}
+      ${isAdmin&&!banned?`<button class="btn-adm" onclick="openBanModal('${esc(p.author)}',event)">🚫 밴</button>`:''}
+      ${isAdmin&&banned?`<button class="btn-adm" onclick="unbanUser('${esc(p.author)}',event)">밴 해제</button>`:''}
+    </div>`;
+  }
+
+  document.getElementById('det-content').innerHTML=`
+    <span class="det-tag" style="background:${c.bg};color:${c.color}">${c.label}</span>
+    ${banned?'<span class="ban-badge" style="margin-left:6px">밴된 유저</span>':''}
+    <div class="det-title">${esc(p.title||p.body.slice(0,40))}</div>
+    <div class="det-meta">
+      ${avDiv(p.author,22,9)}
+      <span>${esc(p.author)}</span>
+      <span style="opacity:.4">·</span>
+      <span>${p.time}</span>
+    </div>
+    ${media}
+    ${p.body?`<div class="det-body">${esc(p.body)}</div>`:''}
+    ${reactionHtml}
+    ${commentSection(key)}
+  `;
+  openMo('moDetail');
+  setTimeout(()=>renderComments(key),10);
+}
+
+// ── RENDER HELPERS ──
+function scorePost(p){return(p.likes||0)*2-(p.dislikes||0)+(p.votes||0);}
+
+function renderNotice(){
+  const posts=D.notice;
+  document.getElementById('c-notice').textContent=posts.length;
+  document.getElementById('lbl-notice').textContent=`공지사항 ${posts.length}개`;
+  const el=document.getElementById('list-notice');
+  if(!posts.length){el.innerHTML=empty('📢','아직 공지가 없어요');return;}
+  el.innerHTML=posts.map((p,i)=>{
+    const banned=isBanned(p.author);
+    return `<div class="notice-pin" onclick="openDetail('notice',${p.id})">
+      <div class="pin-ico">📌</div>
+      <div class="npc">
+        <div class="npt">${esc(p.title)}${banned?` <span class="ban-badge">밴됨</span>`:''}</div>
+        <div class="npm">${esc(p.author)} · ${p.time} · 👍${p.likes||0} 👎${p.dislikes||0}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px">
+        ${i===0?'<span class="new-badge">NEW</span>':''}
+        ${isAdmin?`<button class="btn-adm" onclick="deletePost('notice',${p.id},event)">🗑</button><button class="btn-adm" onclick="openBanModal('${esc(p.author)}',event)">🚫</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderFanart(){
+  const el=document.getElementById('list-fanart');
+  let posts=[...D.fanart];
+  document.getElementById('c-fanart').textContent=posts.length;
+  if(subTab.fanart==='hot') posts.sort((a,b)=>scorePost(b)-scorePost(a));
+  if(!posts.length){el.innerHTML=empty('🎨','첫 팬아트를 올려보세요!');return;}
+  el.innerHTML=`<div class="fanart-grid">${posts.map(p=>`
+    <div class="fanart-card" onclick="openDetail('fanart',${p.id})">
+      <div class="fi">${p.img?`<img src="${p.img}" alt="${esc(p.title)}">`:'<div class="fi-ph">🎨</div>'}
+        <div class="fo"><div class="fo-ic">♥</div></div>
+      </div>
+      <div class="fm">
+        <div class="fa-row">${avDiv(p.author,20,9)}<span class="fa-name">${esc(p.author)}</span></div>
+        <div class="fa-title">${esc(p.title)}</div>
+        <div class="fa-counts"><span>👍${p.likes||0}</span><span>👎${p.dislikes||0}</span><span>💬${(D.comments['fanart_'+p.id]||[]).length}</span>
+          ${isAdmin?`<span style="margin-left:auto;display:flex;gap:3px"><button class="btn-adm" onclick="deletePost('fanart',${p.id},event)">🗑</button><button class="btn-adm" onclick="openBanModal('${esc(p.author)}',event)">🚫</button></span>`:''}
+        </div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function renderFree(){
+  const el=document.getElementById('list-free');
+  let posts=[...D.free];
+  document.getElementById('c-free').textContent=posts.length;
+  if(subTab.free==='hot') posts.sort((a,b)=>scorePost(b)-scorePost(a));
+  if(!posts.length){el.innerHTML=empty('✏️','자유롭게 이야기를 나눠보세요!');return;}
+  el.innerHTML=`<div class="post-list">${posts.map(p=>`
+    <div class="post-card" onclick="openDetail('free',${p.id})">
+      <div class="pt">
+        <div class="pt-title">${esc(p.title)}</div>
+        ${p.img?`<div class="pt-thumb"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:7px"></div>`:''}
+      </div>
+      ${p.body?`<div class="pp">${esc(p.body)}</div>`:''}
+      <div class="pf">
+        <div class="par">${avDiv(p.author,18,8)}<span class="pan">${esc(p.author)}</span><span class="ptm">${p.time}</span></div>
+        <div class="pst">
+          <span class="pstat">👍${p.likes||0}</span>
+          <span class="pstat">👎${p.dislikes||0}</span>
+          <span class="pstat">💬${(D.comments['free_'+p.id]||[]).length}</span>
+          ${isAdmin?`<button class="btn-adm" onclick="deletePost('free',${p.id},event)">🗑</button><button class="btn-adm" onclick="openBanModal('${esc(p.author)}',event)">🚫</button>`:''}
+        </div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function renderVideo(){
+  const el=document.getElementById('list-video');
+  const posts=D.video;
+  document.getElementById('c-video').textContent=posts.length;
+  document.getElementById('lbl-video').textContent=`공식 동영상 ${posts.length}개`;
+  if(!posts.length){el.innerHTML=empty('▶️','아직 동영상이 없어요');return;}
+  el.innerHTML=`<div class="video-grid">${posts.map(p=>{
+    const th=p.ytId?`https://img.youtube.com/vi/${p.ytId}/mqdefault.jpg`:'';
+    return `<div class="vc" onclick="openDetail('video',${p.id})">
+      <div class="vt">${th?`<img src="${th}" alt="${esc(p.title)}">`:'<div class="vt-ph">▶️</div>'}
+        <div class="vplay"><div class="vpc"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        ${p.dur?`<span class="vdur">${esc(p.dur)}</span>`:''}
+      </div>
+      <div class="vi">
+        <div class="vi-title">${esc(p.title||'제목 없음')}</div>
+        <div class="vi-meta"><span>👍${p.likes||0}</span><span>· ${p.time}</span>
+          ${isAdmin?`<span style="margin-left:auto;display:flex;gap:3px"><button class="btn-adm" onclick="deletePost('video',${p.id},event)">🗑</button></span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderFeedback(){
+  const el=document.getElementById('list-feedback');
+  const posts=D.feedback;
+  document.getElementById('c-feedback').textContent=posts.length;
+  if(!posts.length){el.innerHTML=empty('💬','의견이나 건의를 자유롭게 남겨주세요!');return;}
+  const sl={pending:'검토중',done:'반영됨',wont:'미반영'};
+  const sc={pending:'st-p',done:'st-d',wont:'st-w'};
+  const ci={'건의':'💡','신고':'🐛','칭찬':'🎉','기타':'💬'};
+  el.innerHTML=posts.map(p=>{
+    const voted=cu&&p.votedBy&&p.votedBy.includes(cu);
+    const banned=isBanned(p.author);
+    return `<div class="fb-card">
+      <div class="fb-hdr">
+        <div class="fb-ar">
+          ${avDiv(p.author,20,8)}
+          <span style="font-size:12px;color:var(--muted)">${esc(p.author)}</span>
+          ${banned?'<span class="ban-badge">밴됨</span>':''}
+          <span style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;color:var(--dim)">${ci[p.cat]||'💬'} ${esc(p.cat||'기타')}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+          <span class="fb-st ${sc[p.status]||'st-p'}">${sl[p.status]||'검토중'}</span>
+          ${isAdmin?`<button class="btn-adm" onclick="setFbStatus(${p.id},'done')">✓</button><button class="btn-adm" onclick="setFbStatus(${p.id},'wont')">✗</button><button class="btn-adm" onclick="setFbReply(${p.id})">💬</button><button class="btn-adm" onclick="deletePost('feedback',${p.id},event)">🗑</button>${!banned?`<button class="btn-adm" onclick="openBanModal('${esc(p.author)}',event)">🚫</button>`:`<button class="btn-adm" onclick="unbanUser('${esc(p.author)}',event)">밴해제</button>`}`:''}
+        </div>
+      </div>
+      <div class="fb-body">${esc(p.body)}</div>
+      ${p.adminReply?`<div class="adm-reply"><div class="adm-reply-lbl">👑 관리자 답변</div><div class="adm-reply-body">${esc(p.adminReply)}</div></div>`:''}
+      <div class="fb-footer">
+        <span class="fb-time">${p.time}</span>
+        <div class="fb-votes">
+          <button class="btn-vote ${voted?'on':''}" onclick="voteFeedback(${p.id})">👍 ${p.votes||0}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function empty(ic,msg){return `<div class="empty"><div class="empty-ic">${ic}</div><div class="empty-tx">${msg}</div></div>`;}
+function renderAll(){renderNotice();renderFanart();renderFree();renderVideo();renderFeedback();}
+
+// ── MODAL ──
+function openMo(id){document.getElementById(id).classList.add('on');}
+function closeMo(id){document.getElementById(id).classList.remove('on');}
+['moLogin','moWrite','moDetail','moBan'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',function(e){if(e.target===this)closeMo(id);});
+});
+
+function toast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+(type||'');
+  t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2600);
+}
+
+renderAll();
+</script>
+</body>
+</html>
